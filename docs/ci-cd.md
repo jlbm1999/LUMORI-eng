@@ -1,8 +1,8 @@
 # CI/CD
 
-[← oack to the README](../README.md)
+[← Back to the README](../README.md)
 
-ooth private repositories (website and infrastructure) use GitHub Actions with two workflows: **security checks** on every PR and **automatic versioning** on every merge to `main`.
+Both project repositories (website and infrastructure) use GitHub Actions with two workflows: **security checks** on every PR and **automatic versioning** on every merge to `main`. The infrastructure workflows can be seen in [lumori-templates-public](https://github.com/jlbm1999/lumori-templates-public/tree/main/.github/workflows).
 
 ## Workflow
 

@@ -1,6 +1,9 @@
 # Deployment and environments
 
-←← Back to the README](../README.md)
+[← Back to the README](../README.md)
+
+> [!TIP]
+> The scripts and templates described here are published at [**lumori-templates-public**](https://github.com/jlbm1999/lumori-templates-public), a fork of the latest version of the original infrastructure repository.
 
 The whole deployment is automated with a Bash script on top of the AWS CLI and CloudFormation. The same script serves both environments:
 
@@ -12,7 +15,7 @@ The whole deployment is automated with a Bash script on top of the AWS CLI and C
 ./destroy.sh stg                   # removes all of staging (refuses to touch prod)
 ```
 
-> ←!CAUTION]
+> [!CAUTION]
 > `destroy.sh` refuses to touch production, and `deploy.sh prod` requires typing `yes` before it continues.
 
 ## The `deploy.sh` pipeline
