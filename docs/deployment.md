@@ -3,7 +3,7 @@
 [← Back to the README](../README.md)
 
 > [!TIP]
-> The scripts and templates described here are published at [**lumori-templates-public**](https://github.com/jlbm1999/lumori-templates-public), a fork of the latest version of the original infrastructure repository.
+> The scripts and templates described here are published at [**lumori-templates-public**](https://github.com/jlbm1999/lumori-templates-public), a sanitized copy of the latest version of the original infrastructure repository.
 
 The whole deployment is automated with a Bash script on top of the AWS CLI and CloudFormation. The same script serves both environments:
 

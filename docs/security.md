@@ -55,6 +55,15 @@ They are applied through a CloudFront *Response Headers Policy*, to both the sta
 - A client-side sending limit (60 s), only to improve UX; the real control is in the WAF and in API Gateway throttling.
 - Length and format validation in the Lambda, independent of the client's.
 
+## Hardening in the public version
+
+After the website was retired, the copy published at [lumori-templates-public](https://github.com/jlbm1999/lumori-templates-public) received some hardening that **was never deployed to production**:
+
+- **Origin verification.** CloudFront adds an `X-Origin-Verify` header to `/contact` with a random secret stored in SSM. The Lambda rejects (403) requests without it, so the direct API Gateway URL can no longer be used to bypass the WAF or the security headers.
+- **The captcha fails closed in production.** If the Lambda cannot read the hCaptcha secret, or it is still the staging *placeholder*, the request is rejected instead of skipping verification.
+- **Tighter IAM.** The Lambda can only use `ses:SendEmail` (not `SendRawEmail`), and only with the sender's identity.
+- **Stricter CI.** The Checkov action is pinned to a specific commit, and every skipped check has a written justification.
+
 ## Security in the development lifecycle
 
 Every pull request to `main` automatically goes through:

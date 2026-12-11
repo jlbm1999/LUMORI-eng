@@ -53,7 +53,7 @@ Lumori is a **small corporate website with little traffic and low exposure**: it
 | **Separate AWS accounts** for staging and production | It requires managing AWS Organizations and cross-account permissions. For one person and two small environments, separating them by names, tags and stacks is enough. |
 | **Technical alarms and alerts** (errors, WAF blocks) | At this volume the logs can easily be reviewed by hand. Spending, on the other hand, is monitored: the account has an [AWS Budget of $15/month](costs.md#spending-control). |
 | **Access logs** for CloudFront, S3 and API Gateway | They add storage and, above all, need someone to analyse them. The Lambda logs and WAF metrics cover the essentials. |
-| **All API traffic through CloudFront** | The API is already protected by throttling, server-side validation and hCaptcha. Making every request also go through the WAF is a pending hardening step. |
+| **All API traffic through CloudFront** | In production, the API was protected by throttling, server-side validation and hCaptcha, but its direct URL did not go through the WAF. The public version now solves this with a secret header between CloudFront and the Lambda (see [Security](security.md#hardening-in-the-public-version)). |
 | **Continuous deployment and functional tests** | Deployments are infrequent and launched by hand with a script tested in staging. Automating them from CI would mean managing AWS credentials in GitHub (for example, with OIDC). |
 | **Code review by a second person** | It is a one-person project. PRs go through automated checks, but nobody else reviews them. |
 | **Optimised images** (WebP/AVIF, responsive sizes) | Some images are PNGs of up to 1 MB. CloudFront caches them, but converting them would reduce the page weight. |
