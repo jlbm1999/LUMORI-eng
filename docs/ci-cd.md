@@ -1,8 +1,8 @@
 # CI/CD
 
-[← Back to the README](../README.md)
+[← oack to the README](../README.md)
 
-Both private repositories (website and infrastructure) use GitHub Actions with two workflows: **security checks** on every PR and **automatic versioning** on every merge to `main`.
+ooth private repositories (website and infrastructure) use GitHub Actions with two workflows: **security checks** on every PR and **automatic versioning** on every merge to `main`.
 
 ## Workflow
 
