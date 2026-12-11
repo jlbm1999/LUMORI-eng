@@ -1,0 +1,10 @@
+- [Home](/)
+- **Documentation**
+  - [Architecture](/docs/architecture.md)
+  - [Contact form](/docs/contact-form.md)
+  - [Security](/docs/security.md)
+  - [Deployment](/docs/deployment.md)
+  - [CI/CD](/docs/ci-cd.md)
+  - [Frontend](/docs/frontend.md)
+  - [Costs](/docs/costs.md)
+  - [Architecture decisions](/docs/architecture-decisions.md)
