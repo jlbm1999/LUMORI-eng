@@ -60,6 +60,7 @@ They are applied through a CloudFront *Response Headers Policy*, to both the sta
 After the website was retired, the copy published at [lumori-templates-public](https://github.com/jlbm1999/lumori-templates-public) received some hardening that **was never deployed to production**:
 
 - **Origin verification.** CloudFront adds an `X-Origin-Verify` header to `/contact` with a random secret stored in SSM. The Lambda rejects (403) requests without it, so the direct API Gateway URL can no longer be used to bypass the WAF or the security headers.
+  - *Known limitations:* the secret is static (generated once per environment, with no automatic rotation). Also, since it is passed as a `NoEcho` CloudFormation parameter, it ends up stored in the CloudFront distribution configuration, where anyone allowed to read it can see it. This is a common pattern and enough for this case; to rotate it, change the value in SSM and run `deploy.sh` again.
 - **The captcha fails closed in production.** If the Lambda cannot read the hCaptcha secret, or it is still the staging *placeholder*, the request is rejected instead of skipping verification.
 - **Tighter IAM.** The Lambda can only use `ses:SendEmail` (not `SendRawEmail`), and only with the sender's identity.
 - **Stricter CI.** The Checkov action is pinned to a specific commit, and every skipped check has a written justification.
