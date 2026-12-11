@@ -43,12 +43,14 @@ Staging deploys neither the WAF nor a custom domain, so everything stays within 
 - The contact form is the only part with compute. Even under a flood of submissions, API Gateway *throttling* (2 rps, burst of 10) and the WAF *rate limit* cap spending on Lambda and SES.
 - The CloudFront cache (`CachingOptimized`) means almost no requests reach S3.
 
+## Spending control
+
+The account has an **AWS Budget of $15/month** configured, which sends an alert if spending goes above that amount. The threshold sits slightly above the normal production cost (~$9–10/month), so any unexpected spending is caught early, without waiting for the bill.
+
 ## Possible optimisations
 
 > [!TIP]
 > **CloudFront flat-rate plans.** AWS offers monthly plans that bundle CloudFront and WAF (including a free tier with request and data transfer allowances). For a website of this size they can bring the production cost down to $0/month. Before switching, it is worth checking that the included allowances and rules cover this use case.
-
-- **Billing alerts.** An AWS Budget that alerts when spending goes above, say, $15/month catches any unexpected cost early.
 
 > [!NOTE]
 > Indicative estimate based on public AWS prices; final amounts depend on actual traffic and on pricing changes. Check the [AWS Pricing Calculator](https://calculator.aws/) for up-to-date figures.

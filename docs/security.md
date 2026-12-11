@@ -35,6 +35,12 @@ They are applied through a CloudFront *Response Headers Policy*, to both the sta
 - **Encryption at rest** (SSE-S3) and **versioning**, with old versions expiring automatically after 30 days.
 - In production the bucket is kept even if the stack is deleted.
 
+## AWS account access
+
+- **The root user is not used for work.** Following AWS best practices, the root credentials are not used for day-to-day tasks or for deployments.
+- Account administration and deployments with `deploy.sh` are done with **IAM roles** that have the privileges needed for each task.
+- That way, if a working session or set of credentials were ever compromised, the impact would be limited to what that role allows, never the whole account.
+
 ## Identity and secrets
 
 ![Lambda IAM permissions](img/security-iam.png)
